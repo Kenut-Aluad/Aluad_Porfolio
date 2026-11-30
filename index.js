@@ -22,7 +22,7 @@ const projects = [
     desc: "A first-person psychological horror mystery set in an abandoned museum in Capiz, built around Panay's cultural heritage.",
     more: "Designed and co-developed with a team of three for DOST AI FEST (Jul – Aug 2026). Built in the Godot Engine, with the 3D models created in Blender.",
     demo: "",
-    code: ""
+    code: "https://github.com/realSentic/Panaymonium"
   },
 
   {
@@ -35,7 +35,7 @@ const projects = [
     desc: "A web-based inventory management system for a cafe.",
     more: "Tracks products, stock levels, categories, and inventory records. Co-developed in Apr – May 2026 with HTML, Python, Tailwind CSS, JavaScript, Django, and MySQL.",
     demo: "",
-    code: ""
+    code: "https://github.com/realSentic/kissy-cafe"
   },
 
   {
