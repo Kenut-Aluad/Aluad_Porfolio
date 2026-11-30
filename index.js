@@ -1361,10 +1361,6 @@ $("#copyBtn").onclick = async (event) => {
 // CONTACT FORM
 // ======================================================
 
-// ======================================================
-// CONTACT FORM
-// ======================================================
-
 const form = $("#form");
 
 if (form) {
@@ -1391,8 +1387,6 @@ if (form) {
       if (response.ok && String(data.success) === "true") {
         formStatus.textContent = "Thank you! Your message was sent.";
         formStatus.style.color = "#2e7d32";
-
-        // Clear only the message; keep name and email
         form.elements.message.value = "";
       } else {
         throw new Error(data.message || "Send failed");
@@ -1405,6 +1399,23 @@ if (form) {
         formStatus.textContent =
           "Taking longer than usual. Your message may have been sent. If you don't hear back, email me at " + EMAIL;
         formStatus.style.color = "#b26a00";
+      } else if (error instanceof TypeError) {
+        // Network/CORS failure: retry through the standard endpoint
+        try {
+          await fetch(form.action.replace("/ajax/", "/"), {
+            method: "POST",
+            mode: "no-cors",
+            body: new FormData(form)
+          });
+          formStatus.textContent =
+            "Message submitted. If you don't hear back, email me at " + EMAIL;
+          formStatus.style.color = "#b26a00";
+          form.elements.message.value = "";
+        } catch (retryError) {
+          formStatus.textContent =
+            "Couldn't send right now. Please email me directly at " + EMAIL;
+          formStatus.style.color = "#c62828";
+        }
       } else {
         formStatus.textContent =
           "Error: " + error.message + " (or email me directly at " + EMAIL + ")";
