@@ -1361,6 +1361,10 @@ $("#copyBtn").onclick = async (event) => {
 // CONTACT FORM
 // ======================================================
 
+// ======================================================
+// CONTACT FORM
+// ======================================================
+
 const form = $("#form");
 
 if (form) {
@@ -1379,7 +1383,7 @@ if (form) {
         method: "POST",
         headers: { Accept: "application/json" },
         body: new FormData(form),
-        signal: AbortSignal.timeout(20000)
+        signal: AbortSignal.timeout(60000)
       });
 
       const data = await response.json();
@@ -1387,7 +1391,9 @@ if (form) {
       if (response.ok && String(data.success) === "true") {
         formStatus.textContent = "Thank you! Your message was sent.";
         formStatus.style.color = "#2e7d32";
-        form.reset();
+
+        // Clear only the message; keep name and email
+        form.elements.message.value = "";
       } else {
         throw new Error(data.message || "Send failed");
       }
