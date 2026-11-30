@@ -307,7 +307,7 @@ const skillGroups = [
     category: "Databases",
     items: [
       { name: "MySQL", tier: "Comfortable" },
-      { name: "PostgreSQL", tier: "Familiar" }
+      { name: "PostgreSQL", tier: "Comfortable" }
     ]
   },
   {
@@ -315,8 +315,8 @@ const skillGroups = [
     items: [
       { name: "Godot", tier: "Working knowledge" },
       { name: "Blender", tier: "Working knowledge" },
-      { name: "Figma", tier: "Familiar" },
-      { name: "Networking", tier: "Familiar" }
+      { name: "Networking", tier: "Working Knowledge" }
+      { name: "Figma", tier: "Familiar" }
     ]
   }
 ];
