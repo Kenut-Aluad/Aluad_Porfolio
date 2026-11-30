@@ -315,7 +315,7 @@ const skillGroups = [
     items: [
       { name: "Godot", tier: "Working knowledge" },
       { name: "Blender", tier: "Working knowledge" },
-      { name: "Networking", tier: "Working Knowledge" },
+      { name: "Networking", tier: "Working knowledge" },
       { name: "Figma", tier: "Familiar" }
     ]
   }
